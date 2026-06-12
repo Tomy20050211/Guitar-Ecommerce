@@ -1,19 +1,15 @@
 import { CardUIProps } from "../types/CardUIProps";
 import { Button } from "@heroui/react";
-import { Ellipsis } from "@gravity-ui/icons";
-import {ShoppingBasket , Heart } from "@gravity-ui/icons";
+import { Ellipsis, ShoppingBasket, Heart } from "@gravity-ui/icons";
 import { ToggleButton } from "@heroui/react";
-
-
 
 export const Card = ({
   _id,
   name,
+  description,
   stock,
   price,
   imageUrl,
-  isFavorite,
-  onToggleFavorite,
 }: CardUIProps) => {
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-sm transition hover:-translate-y-0.5 hover:bg-white/10">
@@ -32,6 +28,12 @@ export const Card = ({
                     <h3 className="text-lg font-semibold leading-tight text-white">
                         {name}
                     </h3>
+
+                    {description ? (
+                      <p className="line-clamp-3 text-sm text-white/70">
+                        {description}
+                      </p>
+                    ) : null}
 
                     <p className="text-white">
                         Price: ${price}
@@ -54,16 +56,11 @@ export const Card = ({
                     >
                         <Ellipsis />
                     </Button>
-
-                    <ToggleButton
-                      isSelected={isFavorite}
-                      isIconOnly
-                      aria-label="Like"
-                      className="bg-black"
-                      onChange={() => onToggleFavorite(_id)}
-                    >
-                      <Heart />
+                     <ToggleButton isIconOnly aria-label="Cart" className="bg-black">
+                      <Heart/>
                     </ToggleButton>
+
+
                     <ToggleButton isIconOnly aria-label="Cart" className="bg-black">
                       <ShoppingBasket />
                     </ToggleButton>

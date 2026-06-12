@@ -18,15 +18,16 @@ export const Navbar = () => {
             </Link>
           </li>
 
-
           <li>
             <Link
-              href="/favorites"
+              href="/"
               className="transition hover:text-gray-300"
             >
               Favoritos
             </Link>
           </li>
+
+
 
           <li>
             <Link

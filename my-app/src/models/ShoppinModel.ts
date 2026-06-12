@@ -27,6 +27,10 @@ const shoppingSchema = new Schema(
 // Evita duplicados en favoritos/cart por producto
 shoppingSchema.index({ product: 1, type: 1 }, { unique: true });
 
-export default mongoose.models.Cart || mongoose.model("Cart", shoppingSchema)
+// Import importante: asegura que el modelo "GuitarsDB" esté registrado antes de hacer populate.
+import "@/src/models/GuitarModel";
+
+export default mongoose.models.Cart || mongoose.model("Cart", shoppingSchema);
+
 
 
