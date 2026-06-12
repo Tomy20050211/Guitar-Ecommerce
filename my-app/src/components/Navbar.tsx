@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { Button } from "@heroui/react";
 
 export const Navbar = () => {
   return (
-    <nav className="bg-black text-white shadow-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+<nav className="fixed top-0 left-0 z-50 w-full bg-black text-white">
+    
+
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 border-b border-white/30">
         <h1 className="text-xl font-bold">
           Guitar Shop
         </h1>
@@ -20,14 +23,12 @@ export const Navbar = () => {
 
           <li>
             <Link
-              href="/"
+              href="/favorites"
               className="transition hover:text-gray-300"
             >
               Favoritos
             </Link>
           </li>
-
-
 
           <li>
             <Link
@@ -37,6 +38,21 @@ export const Navbar = () => {
               Carrito
             </Link>
           </li>
+
+          <li>
+
+            <Button className="bg-white text-black">
+                 <Link
+              href="/register"
+              className="transition hover:text-gray-300"
+            >
+              Registrarse
+            </Link>
+            </Button>
+           
+          </li>
+
+
         </ul>
       </div>
     </nav>

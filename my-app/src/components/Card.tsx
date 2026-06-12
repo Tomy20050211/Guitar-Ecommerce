@@ -3,14 +3,7 @@ import { Button } from "@heroui/react";
 import { Ellipsis, ShoppingBasket, Heart } from "@gravity-ui/icons";
 import { ToggleButton } from "@heroui/react";
 
-export const Card = ({
-  _id,
-  name,
-  description,
-  stock,
-  price,
-  imageUrl,
-}: CardUIProps) => {
+export const Card = ({_id, name,description,stock,price, imageUrl,}: CardUIProps) => {
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-sm transition hover:-translate-y-0.5 hover:bg-white/10">
 
