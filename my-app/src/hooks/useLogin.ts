@@ -22,7 +22,8 @@ export const useLogin = () => {
       
       if (data.success) {
         localStorage.setItem("user", JSON.stringify(data.user));
-        router.push("/"); 
+        localStorage.setItem("isLogin", "true");
+        router.push("/");
       }
     } catch (error) {
       console.log(error);

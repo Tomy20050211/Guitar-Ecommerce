@@ -40,7 +40,14 @@ export const useRegister = () => {
 
       
      
-      router.push("/login")
+      // Autologin para cumplir el flujo: registro -> productos + navbar con email.
+      localStorage.setItem(
+        "user",
+        JSON.stringify({ email })
+      );
+      localStorage.setItem("isLogin", "true");
+
+      router.push("/");
 
     } catch (error) {
       setError("Ha ocurrido un error");

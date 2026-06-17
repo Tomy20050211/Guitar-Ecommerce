@@ -19,8 +19,14 @@ export const useGuitars = () => {
     }
 
     useEffect(() =>{
-        fetchGuitars()
+        // Evita setState sincronizado dentro del efecto.
+        const run = async () => {
+          await fetchGuitars();
+        };
+        run();
     }, [])
+
+
 
     return {
         guitars,

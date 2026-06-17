@@ -1,4 +1,5 @@
 import { CardProps } from "./CardProps";
 
-export interface CardUIProps extends CardProps {}
+export type CardUIProps = CardProps;
+
 
